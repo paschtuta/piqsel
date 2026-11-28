@@ -77,6 +77,17 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 -------------------------------------------------------------------------------
+NSFW image detection model (models/nsfw-vit-tiny-384.onnx)
+Marqo/nsfw-image-detection-384, https://huggingface.co/Marqo/nsfw-image-detection-384
+Copyright Marqo. Licensed under the Apache License, Version 2.0
+(https://www.apache.org/licenses/LICENSE-2.0). Converted to ONNX by Piqsel
+(tools/export-nsfw-model.py); the weights are unchanged.
+
+ONNX Runtime
+https://github.com/microsoft/onnxruntime
+Copyright (c) Microsoft Corporation. Licensed under the MIT License (text above).
+
+-------------------------------------------------------------------------------
 Outfit typeface
 https://github.com/Outfitio/Outfit-Fonts
 Copyright 2021 The Outfit Project Authors.

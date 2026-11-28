@@ -15,6 +15,19 @@ public static class WpfImaging
         return FromBitmapSource(frame);
     }
 
+    /// <summary>
+    /// Decodes image bytes with Skia into a small frozen BitmapSource. Used instead of WPF's own
+    /// decoders for anything that may be WebP: Windows only decodes WebP when the optional Store
+    /// codec is installed, which many PCs (and LTSC editions) don't have.
+    /// </summary>
+    public static BitmapSource? DecodeThumbnail(byte[] data, int maxSide)
+    {
+        using var decoded = SKBitmap.Decode(data);
+        if (decoded == null) return null;
+        using var small = Resizer.Fit(decoded, maxSide);
+        return ToBitmapSource(small);
+    }
+
     public static SKBitmap FromBitmapSource(BitmapSource source)
     {
         var converted = source.Format == PixelFormats.Pbgra32 ? source : new FormatConvertedBitmap(source, PixelFormats.Pbgra32, null, 0);

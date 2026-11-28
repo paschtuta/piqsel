@@ -2,7 +2,7 @@
 ; Build with tools\build.ps1, which publishes the app first.
 
 #define AppName "Piqsel"
-#define AppVersion "1.1.0"
+#define AppVersion "1.2.0"
 #define AppExe "Piqsel.exe"
 #define PublishDir "..\publish"
 

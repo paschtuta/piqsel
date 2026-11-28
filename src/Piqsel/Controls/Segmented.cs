@@ -18,6 +18,12 @@ public sealed class Segmented : Border
 
     public event EventHandler? SelectionChanged;
 
+    /// <summary>Button template that draws only its content on a transparent, clickable background.</summary>
+    internal static readonly ControlTemplate PlainButton = (ControlTemplate)System.Windows.Markup.XamlReader.Parse(
+        "<ControlTemplate TargetType='Button' xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'>" +
+        "<Border Background='Transparent' Padding='{TemplateBinding Padding}'><ContentPresenter HorizontalAlignment='Center' VerticalAlignment='Center' /></Border>" +
+        "</ControlTemplate>");
+
     public Segmented()
     {
         SetResourceReference(BackgroundProperty, "Surface2Brush");
@@ -68,8 +74,10 @@ public sealed class Segmented : Border
                 VerticalAlignment = VerticalAlignment.Center,
                 TextTrimming = TextTrimming.CharacterEllipsis,
             };
-            var cell = new Border { Background = Brushes.Transparent, Cursor = Cursors.Hand, Child = label, Padding = new Thickness(6, 0, 6, 0) };
-            cell.MouseLeftButtonDown += (_, e) => { if (IsEnabled) SelectedIndex = index; e.Handled = true; };
+            // A real (template-less) button, so each option is reachable by keyboard and screen readers.
+            var cell = new Button { Template = PlainButton, Cursor = Cursors.Hand, Content = label, Padding = new Thickness(6, 0, 6, 0), FocusVisualStyle = null };
+            System.Windows.Automation.AutomationProperties.SetName(cell, items[i]);
+            cell.Click += (_, _) => { if (IsEnabled) SelectedIndex = index; };
             _labels.Add(label);
             _cells.Children.Add(cell);
         }

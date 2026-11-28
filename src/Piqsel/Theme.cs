@@ -1,29 +1,16 @@
-using System.IO;
-using System.Text.Json;
 using System.Windows;
+using Piqsel.Services;
 
 namespace Piqsel;
 
-/// <summary>Switches the active color palette and remembers the choice in %APPDATA%\Piqsel.</summary>
+/// <summary>Switches the active color palette and remembers the choice in the app settings.</summary>
 public static class Theme
 {
-    static readonly string SettingsPath = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Piqsel", "settings.json");
-
-    sealed record Settings(bool Dark);
-
     public static bool IsDark { get; private set; } = true;
 
-    public static bool LoadPreference()
-    {
-        try
-        {
-            if (File.Exists(SettingsPath))
-                return JsonSerializer.Deserialize<Settings>(File.ReadAllText(SettingsPath))?.Dark ?? true;
-        }
-        catch { /* a broken settings file just means defaults */ }
-        return true;
-    }
+    public static event EventHandler? Changed;
+
+    public static bool LoadPreference() => AppServices.Settings.Dark;
 
     public static void Apply(bool dark, bool save)
     {
@@ -32,12 +19,11 @@ public static class Theme
         {
             Source = new Uri($"pack://application:,,,/Themes/{(dark ? "Dark" : "Light")}.xaml"),
         };
-        if (!save) return;
-        try
+        if (save)
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!);
-            File.WriteAllText(SettingsPath, JsonSerializer.Serialize(new Settings(dark)));
+            AppServices.Settings.Dark = dark;
+            AppServices.Settings.Save();
         }
-        catch { /* not being able to remember the theme is harmless */ }
+        Changed?.Invoke(null, EventArgs.Empty);
     }
 }

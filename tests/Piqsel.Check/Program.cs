@@ -1,11 +1,12 @@
 // End-to-end check of the image pipeline without the UI:
 // load -> upscale (Fast and AI) -> encode in every format -> write -> decode again.
-// Usage: Piqsel.Check <input image> <output folder>
+// Usage: Piqsel.Check <input image> <output folder> [big | core]
 using System.IO;
 using Piqsel.Core;
 
-if (args.Length < 2) { Console.WriteLine("usage: Piqsel.Check <image> <outdir>"); return 2; }
+if (args.Length < 2) { Console.WriteLine("usage: Piqsel.Check <image> <outdir> [big | core]"); return 2; }
 Directory.CreateDirectory(args[1]);
+if (args.Length > 2 && args[2] == "core") return await CoreCheck.RunAsync(args[0], args[1]) == 0 ? 0 : 1;
 int failures = 0;
 
 using var source = ImageIO.Load(args[0], out var sourceFormat);

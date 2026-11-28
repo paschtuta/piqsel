@@ -1,0 +1,64 @@
+<UserControl x:Class="Piqsel.Views.WelcomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:Piqsel.Controls">
+    <Grid Background="{DynamicResource BackdropBrush}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <Border x:Name="Card" Style="{StaticResource Card}" Background="{DynamicResource PopupBrush}" Width="440" Padding="32,30"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,24" RenderTransformOrigin="0.5,0.5">
+                <Border.RenderTransform>
+                    <TransformGroup><ScaleTransform x:Name="CardScale" /><TranslateTransform x:Name="CardMove" /></TransformGroup>
+                </Border.RenderTransform>
+                <StackPanel>
+                    <c:LogoMark Width="40" Height="40" HorizontalAlignment="Center" />
+                    <TextBlock x:Name="Heading" Text="Welcome to Piqsel" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,4" />
+                    <TextBlock x:Name="Subheading" Text="Sign in to keep your gallery, history and profile, and publish to piqsel.pages.dev."
+                               FontSize="13.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,20" />
+
+                    <c:Segmented x:Name="ModeSeg" Margin="0,0,0,18" />
+
+                    <StackPanel x:Name="RegisterFields" Visibility="Collapsed">
+                        <TextBlock Text="Username" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" Margin="1,0,0,6" />
+                        <TextBox x:Name="UsernameBox" Style="{StaticResource FormBox}" MaxLength="20" />
+                        <StackPanel Orientation="Horizontal" Margin="1,6,0,12" MinHeight="20">
+                            <TextBlock x:Name="UsernameStatus" FontSize="12" Foreground="{DynamicResource TextFaintBrush}" VerticalAlignment="Center"
+                                       Text="1–4 letter names are rare. Letters, numbers, _ and . only." TextWrapping="Wrap" MaxWidth="300" />
+                            <c:RarityBadge x:Name="UsernameRarity" Margin="8,0,0,0" />
+                        </StackPanel>
+                        <TextBlock Text="Display name (optional)" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" Margin="1,0,0,6" />
+                        <TextBox x:Name="DisplayNameBox" Style="{StaticResource FormBox}" MaxLength="40" Margin="0,0,0,14" />
+                    </StackPanel>
+
+                    <TextBlock Text="Email" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" Margin="1,0,0,6" />
+                    <TextBox x:Name="EmailBox" Style="{StaticResource FormBox}" Margin="0,0,0,14" />
+                    <TextBlock Text="Password" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" Margin="1,0,0,6" />
+                    <PasswordBox x:Name="PasswordBox" Style="{StaticResource FieldPassword}" />
+                    <TextBlock x:Name="PasswordHint" Text="At least 8 characters." FontSize="12" Foreground="{DynamicResource TextFaintBrush}" Margin="1,6,0,0" Visibility="Collapsed" />
+
+                    <CheckBox x:Name="AgeCheck" Style="{StaticResource Check}" Margin="0,16,0,0" Visibility="Collapsed">
+                        <TextBlock TextWrapping="Wrap">
+                            I'm at least 13 and agree to the
+                            <Hyperlink x:Name="TermsLink" Foreground="{DynamicResource TextBrush}">Terms</Hyperlink> and
+                            <Hyperlink x:Name="PrivacyLink" Foreground="{DynamicResource TextBrush}">Privacy Policy</Hyperlink>.
+                        </TextBlock>
+                    </CheckBox>
+
+                    <TextBlock x:Name="ErrorText" FontSize="13" Foreground="{DynamicResource ErrorBrush}" TextWrapping="Wrap" Margin="1,14,0,0" Visibility="Collapsed" />
+
+                    <Button x:Name="SubmitButton" Style="{StaticResource PrimaryButton}" Height="46" Margin="0,20,0,0" HorizontalAlignment="Stretch" Content="Log in" IsDefault="True" />
+                    <Button x:Name="ForgotButton" Style="{StaticResource LinkButton}" Content="Forgot password?" HorizontalAlignment="Center" Margin="0,12,0,0" />
+
+                    <Grid Margin="0,22,0,16">
+                        <Rectangle Height="1" Fill="{DynamicResource LineBrush}" VerticalAlignment="Center" />
+                        <Border Background="{DynamicResource PopupBrush}" HorizontalAlignment="Center" Padding="12,0">
+                            <TextBlock Text="or" FontSize="12" Foreground="{DynamicResource TextFaintBrush}" />
+                        </Border>
+                    </Grid>
+                    <Button x:Name="GuestButton" Style="{StaticResource SecondaryButton}" Height="42" HorizontalAlignment="Stretch" Content="Continue as guest" />
+                    <TextBlock Text="Guests can upscale freely. An account adds your gallery, editor, history, profile and publishing."
+                               FontSize="12" Foreground="{DynamicResource TextFaintBrush}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,10,0,0" />
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
