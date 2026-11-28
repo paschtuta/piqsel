@@ -34,6 +34,9 @@ foreach ($target in @(@{ Rid = 'osx-arm64'; Name = 'AppleSilicon' }, @{ Rid = 'o
         if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed for $rid" }
     }
     finally { Pop-Location }
+    # ONNX Runtime's package also drops its Windows DLLs into the output when building on Windows.
+    Get-ChildItem $out -Filter *.dll | Remove-Item
+    if (-not (Test-Path (Join-Path $out 'libonnxruntime.dylib'))) { throw "libonnxruntime.dylib missing for $rid" }
 
     Write-Host '> Assembling Piqsel.app...'
     $stage = Join-Path $work "$rid\stage"
