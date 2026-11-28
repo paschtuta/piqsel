@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Piqsel.Controls"
+             x:Class="Piqsel.Views.WelcomeView">
+    <Panel Background="{DynamicResource BackdropBrush}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Border x:Name="Card" Classes="card" Background="{DynamicResource PopupBrush}" Width="440" Padding="32,30"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,24" BoxShadow="{DynamicResource PopupShadow}">
+                <StackPanel>
+                    <c:LogoMark Width="40" Height="40" HorizontalAlignment="Center" />
+                    <TextBlock x:Name="Heading" Text="Welcome to Piqsel" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,4" />
+                    <TextBlock x:Name="Subheading" FontSize="13.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,20" />
+
+                    <c:Segmented x:Name="ModeSeg" Margin="0,0,0,18" />
+
+                    <StackPanel x:Name="RegisterFields" IsVisible="False">
+                        <TextBlock Classes="section" Text="Username" Margin="1,0,0,6" />
+                        <TextBox x:Name="UsernameBox" Classes="form" MaxLength="20" />
+                        <StackPanel Orientation="Horizontal" Margin="1,6,0,12" MinHeight="20">
+                            <TextBlock x:Name="UsernameStatus" FontSize="12" Foreground="{DynamicResource TextFaintBrush}" VerticalAlignment="Center"
+                                       TextWrapping="Wrap" MaxWidth="300" />
+                            <c:RarityBadge x:Name="UsernameRarity" Margin="8,0,0,0" />
+                        </StackPanel>
+                        <TextBlock Classes="section" Text="Display name (optional)" Margin="1,0,0,6" />
+                        <TextBox x:Name="DisplayNameBox" Classes="form" MaxLength="40" Margin="0,0,0,14" />
+                    </StackPanel>
+
+                    <TextBlock Classes="section" Text="Email" Margin="1,0,0,6" />
+                    <TextBox x:Name="EmailBox" Classes="form" Margin="0,0,0,14" />
+                    <TextBlock Classes="section" Text="Password" Margin="1,0,0,6" />
+                    <TextBox x:Name="PasswordBox" Classes="form" PasswordChar="•" />
+                    <TextBlock x:Name="PasswordHint" Text="At least 8 characters." FontSize="12" Foreground="{DynamicResource TextFaintBrush}" Margin="1,6,0,0" IsVisible="False" />
+
+                    <StackPanel x:Name="AgePanel" Margin="0,14,0,0" IsVisible="False">
+                        <CheckBox x:Name="AgeCheck">
+                            <TextBlock Text="I'm at least 13 and agree to the Terms and Privacy Policy." FontSize="13" TextWrapping="Wrap" />
+                        </CheckBox>
+                        <StackPanel Orientation="Horizontal" Margin="30,2,0,0">
+                            <Button x:Name="TermsLink" Classes="link" Content="Terms" FontSize="12" Margin="0,0,14,0" />
+                            <Button x:Name="PrivacyLink" Classes="link" Content="Privacy Policy" FontSize="12" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <TextBlock x:Name="ErrorText" FontSize="13" Foreground="{DynamicResource ErrorBrush}" TextWrapping="Wrap" Margin="1,14,0,0" IsVisible="False" />
+
+                    <Button x:Name="SubmitButton" Classes="primary" Height="46" Margin="0,20,0,0" HorizontalAlignment="Stretch" Content="Log in" IsDefault="True" />
+                    <Button x:Name="ForgotButton" Classes="link" Content="Forgot password?" HorizontalAlignment="Center" Margin="0,12,0,0" />
+
+                    <Panel Margin="0,22,0,16">
+                        <Rectangle Height="1" Fill="{DynamicResource LineBrush}" VerticalAlignment="Center" />
+                        <Border Background="{DynamicResource PopupBrush}" HorizontalAlignment="Center" Padding="12,0">
+                            <TextBlock Text="or" FontSize="12" Foreground="{DynamicResource TextFaintBrush}" />
+                        </Border>
+                    </Panel>
+                    <Button x:Name="GuestButton" Classes="secondary" Height="42" HorizontalAlignment="Stretch" Content="Continue as guest" />
+                    <TextBlock Text="Guests can upscale freely. An account adds your gallery, editor, history, profile and publishing."
+                               FontSize="12" Foreground="{DynamicResource TextFaintBrush}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,10,0,0" />
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+    </Panel>
+</UserControl>

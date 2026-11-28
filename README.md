@@ -27,9 +27,10 @@ A free image upscaler for Windows and Mac. Turn any photo into 1080p, 2K, 4K, 8K
 - **Live file-size estimate:** shown before you upscale, for PNG, JPG or WebP output.
 - **Before/after slider:** compare at real 100% pixels, then drag to look around.
 - **Light and dark mode**, drag and drop, paste from the clipboard, and an "Upscale with Piqsel" right-click option on Windows.
+- **Updates itself:** Piqsel tells you when a new version is out and installs it in one click (downloads are checked against GitHub's SHA-256).
 - **Private:** your images never leave your computer unless you choose to publish one.
 
-### With a free account (Windows; Mac coming soon)
+### With a free account
 
 - **Unique username**, Discord-style: first come, first served. 1–4 letter names are rare (Legendary, Epic, Rare, Uncommon).
 - **Profile** with picture, display name and bio.
@@ -85,9 +86,9 @@ The repo has two apps that share one image engine:
 
 | Path | What |
 |---|---|
-| `src/Piqsel/Core` | The shared pipeline: decoding, resizing, Real-ESRGAN runner, presets/limits, file-size estimator. |
+| `src/Piqsel/Core` | The shared pipeline: decoding, resizing, Real-ESRGAN runner, presets/limits, file-size estimator, NSFW check, photo editor, update checker. |
 | `src/Piqsel` | Windows app (WPF, .NET 8). `Themes/` holds the design system and the dark/light palettes. |
-| `mac/Piqsel.Mac` | Mac app (Avalonia 12). Same design and features; it compiles `src/Piqsel/Core` directly and also runs on Windows for testing. |
+| `mac/Piqsel.Mac` | Mac app (Avalonia 12). Same design and features; it compiles `src/Piqsel/Core` and `src/Piqsel/Services` directly and also runs on Windows for testing. |
 | `src/Piqsel/Core/Cloud` | Small Supabase client (auth, profiles, history, storage, posts) shared by both apps. |
 | `web/` | The community website (Svelte + Vite), deployed to Cloudflare Pages at piqsel.pages.dev. |
 | `supabase/migrations` | Database schema: profiles and usernames, posts, likes, comments, follows, reports, storage, with row level security on every table. |

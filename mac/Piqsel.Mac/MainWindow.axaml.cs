@@ -11,6 +11,7 @@ using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Piqsel.Controls;
 using Piqsel.Core;
+using Piqsel.Services;
 using SkiaSharp;
 
 namespace Piqsel;
@@ -52,12 +53,14 @@ public partial class MainWindow : Window
     {
         _startupFile = startupFile;
         InitializeComponent();
+        InitAccount();
+        InitUpdates();
 
         // macOS draws the traffic lights on the left; elsewhere the system buttons sit on the right.
         if (!OperatingSystem.IsMacOS())
         {
             TitleBrand.Margin = new Thickness(18, 0, 0, 0);
-            ThemeToggle.Margin = new Thickness(0, 0, 150, 0);
+            TitleActions.Margin = new Thickness(0, 0, 150, 0);
             DropHint.Text = "or paste with Ctrl+V";
         }
 
@@ -118,21 +121,7 @@ public partial class MainWindow : Window
         Closed += (_, _) => { _upscaleCts?.Cancel(); _estimateCts?.Cancel(); };
     }
 
-    IBrush MakeChecker()
-    {
-        Color a = Colors.White, b = Colors.LightGray;
-        if (this.TryFindResource("CheckerA", ActualThemeVariant, out var ca) && ca is Color c1) a = c1;
-        if (this.TryFindResource("CheckerB", ActualThemeVariant, out var cb) && cb is Color c2) b = c2;
-        var group = new DrawingGroup();
-        group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(a), Geometry = new RectangleGeometry(new Rect(0, 0, 16, 16)) });
-        group.Children.Add(new GeometryDrawing { Brush = new SolidColorBrush(b), Geometry = Geometry.Parse("M0,0 H8 V8 H0 Z M8,8 H16 V16 H8 Z") });
-        return new DrawingBrush(group)
-        {
-            TileMode = TileMode.Tile,
-            DestinationRect = new RelativeRect(0, 0, 16, 16, RelativeUnit.Absolute),
-            SourceRect = new RelativeRect(0, 0, 16, 16, RelativeUnit.Absolute),
-        };
-    }
+    IBrush MakeChecker() => Checker.Make(this);
 
     // ───────────────────────── Theme ─────────────────────────
 
@@ -219,11 +208,13 @@ public partial class MainWindow : Window
         Anim.Fade(TitleBrand, 1, 420, 300);
 
         if (_startupFile != null) _ = LoadFileAsync(_startupFile);
+        _ = AfterIntroAsync();
+        _ = StartUpdateChecksAsync();
     }
 
     // ───────────────────────── Getting an image in ─────────────────────────
 
-    static readonly FilePickerFileType ImageFiles = new("Images")
+    internal static readonly FilePickerFileType ImageFiles = new("Images")
     {
         Patterns = ImageIO.SupportedExtensions.Select(e => "*" + e).ToArray(),
         AppleUniformTypeIdentifiers = new[] { "public.image" },
@@ -288,6 +279,8 @@ public partial class MainWindow : Window
     void OnKeyDown(object? sender, KeyEventArgs e)
     {
         if (!_introDone) { FinishIntro(); return; }
+        // Overlays and other pages own the keyboard; shortcuts belong to the upscaler.
+        if (WelcomeOverlay.IsVisible || PublishOverlay.IsVisible || UpdateOverlay.IsVisible || _page != Page.Home) return;
         bool cmd = e.KeyModifiers == CommandKey;
         if (cmd && e.Key == Key.V && FocusManager?.GetFocusedElement() is not TextBox) { _ = PasteAsync(); e.Handled = true; }
         else if (cmd && e.Key == Key.O) { _ = BrowseAsync(); e.Handled = true; }
@@ -351,6 +344,8 @@ public partial class MainWindow : Window
 
     void SetSource(SKBitmap bitmap, string name, string? folder, OutputFormat format, long bytes)
     {
+        if (_page != Page.Home) NavHome.IsChecked = true;
+        _lastGalleryPath = null;
         Compare.Clear();
         _estimateCts?.Cancel();
         ReleaseLater(_source);
@@ -652,6 +647,7 @@ public partial class MainWindow : Window
             _resultFormat = format;
             _resultTag = tag;
             ShowDone(elapsed, result.UsedAi);
+            if (AppServices.Cloud.SignedIn) _ = RecordUpscaleAsync(bytes, format, tag, result.UsedAi, request.Model, elapsed);
             if (result.Notice != null) ShowToast(GlyphKind.Warning, result.Notice);
         }
         catch (OperationCanceledException)

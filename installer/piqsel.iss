@@ -1,8 +1,8 @@
-﻿; Piqsel installer (Inno Setup 6.3+ / 7)
+; Piqsel installer (Inno Setup 6.3+ / 7)
 ; Build with tools\build.ps1, which publishes the app first.
 
 #define AppName "Piqsel"
-#define AppVersion "1.2.0"
+#define AppVersion "1.3.0"
 #define AppExe "Piqsel.exe"
 #define PublishDir "..\publish"
 

@@ -47,6 +47,7 @@ foreach ($target in @(@{ Rid = 'osx-arm64'; Name = 'AppleSilicon' }, @{ Rid = 'o
     Copy-Item (Join-Path $root 'THIRD-PARTY-NOTICES.txt') $resources
     Copy-Item (Join-Path $MacEngine 'realesrgan-ncnn-vulkan') (Join-Path $macos 'engine')
     Copy-Item (Join-Path $MacEngine 'models\realesrgan-x4plus.*'), (Join-Path $MacEngine 'models\realesrgan-x4plus-anime.*') (Join-Path $resources 'models')
+    Copy-Item (Join-Path $root 'src\Piqsel\Assets\Models\*.onnx') (Join-Path $resources 'models')
     Copy-Item (Join-Path $root 'installer\mac\How to install.txt') $stage
 
     # Apple requires Contents/MacOS to hold only code; anything else breaks the signature seal.
@@ -65,7 +66,7 @@ foreach ($target in @(@{ Rid = 'osx-arm64'; Name = 'AppleSilicon' }, @{ Rid = 'o
         if (-not (& $Rcodesign print-signature-info $binary.FullName 2>&1 | Select-String 'ADHOC' -Quiet)) { throw "Unsigned: $($binary.Name)" }
     }
     $seal = Get-Content -Raw (Join-Path $app 'Contents\_CodeSignature\CodeResources')
-    foreach ($sealed in 'Resources/models/realesrgan-x4plus.bin', 'Resources/piqsel.icns', 'MacOS/engine/realesrgan-ncnn-vulkan') {
+    foreach ($sealed in 'Resources/models/realesrgan-x4plus.bin', 'Resources/models/nsfw-vit-tiny-384.onnx', 'Resources/piqsel.icns', 'MacOS/engine/realesrgan-ncnn-vulkan') {
         if (-not $seal.Contains($sealed)) { throw "Not sealed: $sealed" }
     }
 

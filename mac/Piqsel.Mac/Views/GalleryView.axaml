@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Piqsel.Controls"
+             x:Class="Piqsel.Views.GalleryView">
+    <Grid Margin="8,4,24,24" RowDefinitions="Auto,*">
+
+        <DockPanel Margin="4,0,0,16">
+            <Button x:Name="FolderButton" DockPanel.Dock="Right" Classes="secondary" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                    <c:Glyph Kind="Folder" Width="14" Height="14" Margin="0,0,8,0" />
+                    <TextBlock Text="Open folder" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <c:Segmented x:Name="TabSeg" DockPanel.Dock="Right" Width="240" Margin="0,0,12,0" VerticalAlignment="Center" />
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Gallery" FontSize="26" FontWeight="SemiBold" />
+                <TextBlock x:Name="Subtitle" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Local images -->
+        <ScrollViewer x:Name="ImagesScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <WrapPanel x:Name="ImagesPanel" Margin="-6,0" />
+        </ScrollViewer>
+
+        <!-- Cloud history -->
+        <ScrollViewer x:Name="HistoryScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" IsVisible="False">
+            <StackPanel x:Name="HistoryPanel" />
+        </ScrollViewer>
+
+        <!-- Empty / locked states -->
+        <Border x:Name="EmptyCard" Grid.Row="1" Classes="card" Width="440" Padding="32" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="False">
+            <StackPanel>
+                <Border Width="56" Height="56" CornerRadius="18" Background="{DynamicResource Surface2Brush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" HorizontalAlignment="Center">
+                    <c:Glyph x:Name="EmptyIcon" Kind="Image" Width="24" Height="24" />
+                </Border>
+                <TextBlock x:Name="EmptyTitle" FontSize="19" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,6" />
+                <TextBlock x:Name="EmptyText" FontSize="13.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" TextAlignment="Center" />
+                <Button x:Name="EmptyAction" Classes="primary" HorizontalAlignment="Center" Margin="0,20,0,0" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

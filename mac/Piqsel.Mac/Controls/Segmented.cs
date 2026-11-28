@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -70,9 +71,19 @@ public sealed class Segmented : Border
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center,
                 TextTrimming = TextTrimming.CharacterEllipsis,
+                Margin = new Thickness(6, 0),
             };
-            var cell = new Border { Background = Brushes.Transparent, Cursor = new Cursor(StandardCursorType.Hand), Child = label, Padding = new Thickness(6, 0) };
-            cell.PointerPressed += (_, e) => { if (IsEffectivelyEnabled) SelectedIndex = index; e.Handled = true; };
+            // Real buttons, so the options work with the keyboard and screen readers.
+            var cell = new Button
+            {
+                Classes = { "plain" },
+                Content = label,
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                VerticalAlignment = VerticalAlignment.Stretch,
+                ClickMode = ClickMode.Press,
+            };
+            AutomationProperties.SetName(cell, items[i]);
+            cell.Click += (_, _) => SelectedIndex = index;
             _labels.Add(label);
             _cells.Children.Add(cell);
         }
@@ -80,7 +91,11 @@ public sealed class Segmented : Border
         PlaceThumb(false);
     }
 
-    public void SetLabel(int index, string text) => _labels[index].Text = text;
+    public void SetLabel(int index, string text)
+    {
+        _labels[index].Text = text;
+        if (_labels[index].Parent is Button cell) AutomationProperties.SetName(cell, text);
+    }
 
     void UpdateLabels()
     {

@@ -5,7 +5,11 @@ using Avalonia.Media;
 
 namespace Piqsel.Controls;
 
-public enum GlyphKind { Folder, Refresh, Arrow, Expand, Download, Check, Sun, Moon, Link, Chevrons, Warning, Close, Image }
+public enum GlyphKind
+{
+    Folder, Refresh, Arrow, Expand, Download, Check, Sun, Moon, Link, Chevrons, Warning, Close, Image,
+    Home, Settings, User, Edit, Publish, Back, Trash, RotateLeft, FlipH, FlipV, SignOut, Lock, History,
+}
 
 /// <summary>
 /// Line icons drawn as vectors on a 24-unit grid (the Windows app uses Segoe Fluent Icons,
@@ -28,6 +32,19 @@ public sealed class Glyph : Control
         [GlyphKind.Warning] = Geometry.Parse("M12,4 L21,19.5 H3 Z M12,10 V14 M12,16.8 V17"),
         [GlyphKind.Close] = Geometry.Parse("M6.5,6.5 L17.5,17.5 M17.5,6.5 L6.5,17.5"),
         [GlyphKind.Image] = Geometry.Parse("M4,7 A3,3 0 0 1 7,4 H17 A3,3 0 0 1 20,7 V17 A3,3 0 0 1 17,20 H7 A3,3 0 0 1 4,17 Z M4.5,17 L9,12 L12.5,15.5 L14.5,13.5 L19.5,18"),
+        [GlyphKind.Home] = Geometry.Parse("M3.5,11 L12,3.8 L20.5,11 M6,9.2 V19 A1,1 0 0 0 7,20 H17 A1,1 0 0 0 18,19 V9.2 M10,20 V14.5 H14 V20"),
+        [GlyphKind.Settings] = Geometry.Parse("M12,5.5 A6.5,6.5 0 1 1 11.99,5.5 Z M12,9.5 A2.5,2.5 0 1 1 11.99,9.5 Z M12,2.5 V5.5 M12,18.5 V21.5 M2.5,12 H5.5 M18.5,12 H21.5 M5.3,5.3 L7.4,7.4 M16.6,16.6 L18.7,18.7 M5.3,18.7 L7.4,16.6 M16.6,7.4 L18.7,5.3"),
+        [GlyphKind.User] = Geometry.Parse("M12,4 A4,4 0 1 1 11.99,4 Z M4.5,20 A7.5,7.5 0 0 1 19.5,20"),
+        [GlyphKind.Edit] = Geometry.Parse("M4,20 H8 L19,9 A2.1,2.1 0 0 0 15,5 L4,16 Z M13.5,6.5 L17.5,10.5"),
+        [GlyphKind.Publish] = Geometry.Parse("M12,15 V4 M7,9 L12,4 L17,9 M5,20 H19"),
+        [GlyphKind.Back] = Geometry.Parse("M15,5.5 L8.5,12 L15,18.5"),
+        [GlyphKind.Trash] = Geometry.Parse("M4.5,7 H19.5 M9.5,7 V4.5 H14.5 V7 M6.5,7 L7.5,20 H16.5 L17.5,7 M10.5,11 V16 M13.5,11 V16"),
+        [GlyphKind.RotateLeft] = Geometry.Parse("M4.5,12 A7.5,7.5 0 1 0 7.2,6.3 M4.5,4 V8.5 H9"),
+        [GlyphKind.FlipH] = Geometry.Parse("M12,3 V21 M9,7 L4,17 H9 Z M15,7 L20,17 H15 Z"),
+        [GlyphKind.FlipV] = Geometry.Parse("M3,12 H21 M7,9 L17,4 V9 Z M7,15 L17,20 V15 Z"),
+        [GlyphKind.SignOut] = Geometry.Parse("M10,4 H6 A2,2 0 0 0 4,6 V18 A2,2 0 0 0 6,20 H10 M14,8 L18,12 L14,16 M18,12 H9"),
+        [GlyphKind.Lock] = Geometry.Parse("M6,11 H18 V20 H6 Z M8.5,11 V8 A3.5,3.5 0 0 1 15.5,8 V11"),
+        [GlyphKind.History] = Geometry.Parse("M4.5,12 A7.5,7.5 0 1 0 7.2,6.3 M4.5,4 V8.5 H9 M12,8 V12 L15,14"),
     };
 
     public static readonly StyledProperty<GlyphKind> KindProperty = AvaloniaProperty.Register<Glyph, GlyphKind>(nameof(Kind));

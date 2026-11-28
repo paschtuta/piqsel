@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:c="using:Piqsel.Controls"
+        xmlns:v="using:Piqsel.Views"
         x:Class="Piqsel.MainWindow"
         Title="Piqsel" Width="1180" Height="800" MinWidth="980" MinHeight="660"
         WindowStartupLocation="CenterScreen"
@@ -27,10 +28,64 @@
                     <c:LogoMark Width="17" Height="17" />
                     <TextBlock Text="piqsel" FontSize="15" FontWeight="SemiBold" Margin="9,0,0,1" VerticalAlignment="Center" />
                 </StackPanel>
-                <ToggleButton x:Name="ThemeToggle" Classes="themeSwitch" AutomationProperties.Name="Dark mode" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,14,0" ToolTip.Tip="Switch theme" />
+                <StackPanel x:Name="TitleActions" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,14,0">
+                    <Button x:Name="UpdatePill" Classes="secondary" Height="28" Padding="11,0,13,0" Margin="0,0,12,0" FontSize="12.5"
+                            IsVisible="False" AutomationProperties.Name="Update available">
+                        <StackPanel Orientation="Horizontal">
+                            <Rectangle Width="7" Height="7" RadiusX="2" RadiusY="2" Fill="{StaticResource IrisBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <TextBlock Text="Update" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <ToggleButton x:Name="ThemeToggle" Classes="themeSwitch" AutomationProperties.Name="Dark mode" VerticalAlignment="Center" ToolTip.Tip="Switch theme" />
+                </StackPanel>
             </Panel>
 
-            <Panel x:Name="Views" Grid.Row="1" Opacity="0">
+            <Grid x:Name="Views" Grid.Row="1" Opacity="0" ColumnDefinitions="Auto,*">
+
+                <!-- Sidebar -->
+                <Grid x:Name="Sidebar" Width="76" Margin="10,4,6,24" RowDefinitions="Auto,*,Auto">
+                    <StackPanel HorizontalAlignment="Center">
+                        <RadioButton x:Name="NavHome" Classes="nav" GroupName="nav" IsChecked="True" AutomationProperties.Name="Home">
+                            <StackPanel>
+                                <c:Glyph Kind="Home" Width="19" Height="19" HorizontalAlignment="Center" />
+                                <TextBlock Text="Home" FontSize="11" FontWeight="Medium" HorizontalAlignment="Center" Margin="0,5,0,0" />
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="NavGallery" Classes="nav" GroupName="nav" AutomationProperties.Name="Gallery">
+                            <Panel>
+                                <StackPanel>
+                                    <c:Glyph Kind="Image" Width="19" Height="19" HorizontalAlignment="Center" />
+                                    <TextBlock Text="Gallery" FontSize="11" FontWeight="Medium" HorizontalAlignment="Center" Margin="0,5,0,0" />
+                                </StackPanel>
+                                <c:Glyph x:Name="GalleryLock" Kind="Lock" Width="10" Height="10" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-3,-8,0"
+                                         Foreground="{DynamicResource TextFaintBrush}" ToolTip.Tip="Sign in to use the gallery" />
+                            </Panel>
+                        </RadioButton>
+                        <RadioButton x:Name="NavSettings" Classes="nav" GroupName="nav" AutomationProperties.Name="Settings">
+                            <StackPanel>
+                                <c:Glyph Kind="Settings" Width="19" Height="19" HorizontalAlignment="Center" />
+                                <TextBlock Text="Settings" FontSize="11" FontWeight="Medium" HorizontalAlignment="Center" Margin="0,5,0,0" />
+                            </StackPanel>
+                        </RadioButton>
+                    </StackPanel>
+
+                    <Button x:Name="AccountButton" Grid.Row="2" Classes="plain" HorizontalAlignment="Center" AutomationProperties.Name="Account">
+                        <Border x:Name="AccountBg" CornerRadius="14" Padding="6" Background="Transparent">
+                            <Panel>
+                                <c:Avatar x:Name="SidebarAvatar" Width="38" Height="38" IsVisible="False" />
+                                <StackPanel x:Name="SidebarSignIn">
+                                    <Border Width="38" Height="38" CornerRadius="19" Background="{DynamicResource Surface2Brush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1">
+                                        <c:Glyph Kind="User" Width="17" Height="17" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    </Border>
+                                    <TextBlock Text="Sign in" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" Margin="0,5,0,0" />
+                                </StackPanel>
+                            </Panel>
+                        </Border>
+                    </Button>
+                </Grid>
+
+                <Panel x:Name="Pages" Grid.Column="1">
+                <Panel x:Name="HomePage">
 
                 <!-- Drop zone -->
                 <Panel x:Name="DropView">
@@ -63,7 +118,7 @@
                 </Panel>
 
                 <!-- Editor -->
-                <Grid x:Name="EditorView" Margin="24,4,24,24" ColumnDefinitions="*,16,360" IsVisible="False">
+                <Grid x:Name="EditorView" Margin="8,4,24,24" ColumnDefinitions="*,16,360" IsVisible="False">
 
                     <Border Grid.Column="0" Classes="card" Padding="14">
                         <Grid RowDefinitions="Auto,*">
@@ -167,13 +222,32 @@
                                             <TextBlock Text="Save image" FontSize="15" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
+                                    <UniformGrid x:Name="CommunityRow" Rows="1" Margin="0,8,0,0" IsVisible="False">
+                                        <Button x:Name="EditResultButton" Classes="secondary" Height="40" Margin="0,0,4,0" HorizontalAlignment="Stretch" AutomationProperties.Name="Edit">
+                                            <StackPanel Orientation="Horizontal">
+                                                <c:Glyph Kind="Edit" Width="14" Height="14" Margin="0,0,8,0" />
+                                                <TextBlock Text="Edit" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </Button>
+                                        <Button x:Name="PublishResultButton" Classes="secondary" Height="40" Margin="4,0,0,0" HorizontalAlignment="Stretch" AutomationProperties.Name="Publish">
+                                            <StackPanel Orientation="Horizontal">
+                                                <c:Glyph Kind="Publish" Width="14" Height="14" Margin="0,0,8,0" />
+                                                <TextBlock Text="Publish" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </Button>
+                                    </UniformGrid>
                                     <Button x:Name="AdjustButton" Classes="secondary" Margin="0,8,0,0" Height="40" HorizontalAlignment="Stretch" Content="Adjust settings" />
                                 </StackPanel>
                             </StackPanel>
                         </Grid>
                     </Border>
                 </Grid>
-            </Panel>
+                </Panel>
+                <v:GalleryView x:Name="GalleryPage" IsVisible="False" />
+                <v:PhotoEditorView x:Name="PhotoEditorPage" IsVisible="False" />
+                <v:SettingsView x:Name="SettingsPage" IsVisible="False" />
+                </Panel>
+            </Grid>
 
             <!-- Intro -->
             <Panel x:Name="Intro" Grid.Row="1" Background="Transparent" Cursor="Hand">
@@ -183,6 +257,11 @@
                     <TextBlock x:Name="IntroTag" Text="every pixel, sharper" FontSize="15" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" Margin="0,4,0,0" Opacity="0" />
                 </StackPanel>
             </Panel>
+
+            <!-- Account, publishing and update overlays -->
+            <v:WelcomeView x:Name="WelcomeOverlay" Grid.Row="1" IsVisible="False" />
+            <v:PublishDialog x:Name="PublishOverlay" Grid.Row="1" IsVisible="False" />
+            <v:UpdateDialog x:Name="UpdateOverlay" Grid.Row="1" IsVisible="False" />
 
             <!-- Toast -->
             <Border x:Name="Toast" Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,22"

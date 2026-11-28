@@ -1,26 +1,21 @@
-## Piqsel 1.2.0: accounts, gallery, editor and the community
+## Piqsel 1.3.0: accounts on Mac, and updates built in
 
-Piqsel now has a home on the web: **[piqsel.pages.dev](https://piqsel.pages.dev)**.
+- **Mac gets everything Windows has:** accounts, gallery, synced history, photo editor and publishing to piqsel.pages.dev.
+- **Automatic updates:** Piqsel now tells you when a new version is out. Click **Update** and it downloads, installs and reopens by itself.
+- **Safe downloads:** every update is checked against GitHub's fingerprint before it's installed.
+- **Check for updates** any time in Settings → About.
+- Sidebar, profile, gallery and editor polish on Mac, plus keyboard and screen-reader support for every switch.
 
 ### Downloads
 | Your computer | File |
 |---|---|
-| Windows 10 / 11 (64-bit) | **Piqsel_Setup_x64.exe** (1.2.0) |
-| Mac with M1, M2, M3, M4 or newer | **Piqsel_mac_AppleSilicon.zip** (1.1.0, account features coming soon) |
-| Older Intel Mac | **Piqsel_mac_Intel.zip** (1.1.0, account features coming soon) |
+| Windows 10 / 11 (64-bit) | **Piqsel_Setup_x64.exe** |
+| Mac with M1, M2, M3, M4 or newer | **Piqsel_mac_AppleSilicon.zip** |
+| Older Intel Mac | **Piqsel_mac_Intel.zip** |
 
-### New in the Windows app
-- **Free accounts** with Discord-style unique usernames. Short names are rare: grab a 1-letter Legendary one while you can.
-- **Continue as guest** if you'd rather not sign up; upscaling stays free and unlimited.
-- **Sidebar** with Home, Gallery and Settings.
-- **Profile**: picture, display name and bio.
-- **Gallery**: every upscale is kept for you, with **history synced** across your PCs.
-- **Photo editor**: 10 filters, 13 adjustments, crop, rotate and flip, with a hold-to-compare "before" view.
-- **Publish** to piqsel.pages.dev. Every image passes an on-device NSFW check first; nudity and sexual content can't be published.
-- Fixed: WebP images now display on PCs without Windows' optional WebP codec.
-
-### On the website
-Browse the feed, follow creators, like, comment and report posts. Posts with several reports are hidden until reviewed.
+### Updating
+- **From 1.2.0 or older:** install this version once by hand. From 1.3.0 on, Piqsel updates itself.
+- **Mac:** keep Piqsel in your **Applications** folder so it can update itself.
 
 ### First launch
 - **Windows:** if you see "Windows protected your PC", click **More info → Run anyway**.

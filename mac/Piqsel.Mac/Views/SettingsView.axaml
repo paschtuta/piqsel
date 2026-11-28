@@ -1,0 +1,109 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Piqsel.Controls"
+             x:Class="Piqsel.Views.SettingsView">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="640" Margin="8,4,24,32">
+            <TextBlock Text="Settings" FontSize="26" FontWeight="SemiBold" Margin="4,0,0,16" />
+
+            <!-- Guest -->
+            <Border x:Name="GuestCard" Classes="card" Padding="24" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="You're using Piqsel as a guest" FontSize="17" FontWeight="SemiBold" />
+                    <TextBlock Text="Create a free account to get a profile with a unique username, your gallery and photo editor, synced history, and publishing to piqsel.pages.dev."
+                               FontSize="13.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,6,0,16" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="SignInButton" Classes="primary" Content="Log in" Height="40" Margin="0,0,8,0" />
+                        <Button x:Name="RegisterButton" Classes="secondary" Content="Create account" Height="40" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Account -->
+            <StackPanel x:Name="AccountPanel">
+                <Border Classes="card" Padding="24" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="Profile" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,16" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                            <c:Avatar x:Name="AvatarView" Width="76" Height="76" />
+                            <StackPanel VerticalAlignment="Center" Margin="16,0,0,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="NameText" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                    <c:RarityBadge x:Name="RarityView" Margin="8,0,0,0" />
+                                </StackPanel>
+                                <TextBlock x:Name="HandleText" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,8" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Button x:Name="AvatarButton" Classes="secondary" Content="Change picture" Height="32" Margin="0,0,8,0" />
+                                    <Button x:Name="ProfileButton" Classes="secondary" Content="View profile" Height="32" />
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <TextBlock Classes="section" Text="Display name" Margin="1,0,0,6" />
+                        <TextBox x:Name="DisplayNameBox" Classes="form" MaxLength="40" />
+                        <Panel Margin="1,14,0,6">
+                            <TextBlock Classes="section" Text="Bio" Margin="0" />
+                            <TextBlock x:Name="BioCount" FontSize="12" Foreground="{DynamicResource TextFaintBrush}" HorizontalAlignment="Right" />
+                        </Panel>
+                        <TextBox x:Name="BioBox" Classes="form area" MaxLength="160" Height="84" />
+                        <Button x:Name="SaveProfileButton" Classes="primary" Content="Save profile" Height="40" HorizontalAlignment="Right" Margin="0,16,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="card" Padding="24" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="Username" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,14" />
+                        <TextBox x:Name="UsernameBox" Classes="form" MaxLength="20" />
+                        <StackPanel Orientation="Horizontal" Margin="1,6,0,0" MinHeight="20">
+                            <TextBlock x:Name="UsernameStatus" FontSize="12" Foreground="{DynamicResource TextFaintBrush}" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="420" />
+                            <c:RarityBadge x:Name="NewRarity" Margin="8,0,0,0" />
+                        </StackPanel>
+                        <Button x:Name="UsernameButton" Classes="primary" Content="Change username" Height="40" HorizontalAlignment="Right" Margin="0,12,0,0" IsEnabled="False" />
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="card" Padding="24" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="Account" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,8" />
+                        <TextBlock x:Name="EmailText" FontSize="13.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <TextBlock Text="Change your password or delete your account on the website." FontSize="12.5" Foreground="{DynamicResource TextFaintBrush}" Margin="0,4,0,14" TextWrapping="Wrap" />
+                        <StackPanel Orientation="Horizontal">
+                            <Button x:Name="ManageButton" Classes="secondary" Content="Manage on the web" Height="38" Margin="0,0,8,0" />
+                            <Button x:Name="SignOutButton" Classes="secondary" Height="38">
+                                <StackPanel Orientation="Horizontal">
+                                    <c:Glyph Kind="SignOut" Width="14" Height="14" Margin="0,0,8,0" />
+                                    <TextBlock Text="Sign out" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- App -->
+            <Border Classes="card" Padding="24" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Appearance" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,14" />
+                    <c:Segmented x:Name="ThemeSeg" Width="240" HorizontalAlignment="Left" />
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card" Padding="24">
+                <StackPanel>
+                    <TextBlock Text="About" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,8" />
+                    <TextBlock x:Name="VersionText" FontSize="13.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                        <Button x:Name="UpdateCheckButton" Classes="secondary" Content="Check for updates" Height="36" />
+                        <TextBlock x:Name="UpdateStatus" FontSize="12.5" Foreground="{DynamicResource TextFaintBrush}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                    </StackPanel>
+                    <WrapPanel Margin="0,14,0,0">
+                        <Button x:Name="WebsiteLink" Classes="link" Content="piqsel.pages.dev" Margin="0,0,18,0" />
+                        <Button x:Name="GitHubLink" Classes="link" Content="GitHub" Margin="0,0,18,0" />
+                        <Button x:Name="TermsLink" Classes="link" Content="Terms" Margin="0,0,18,0" />
+                        <Button x:Name="PrivacyLink" Classes="link" Content="Privacy" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,47 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Piqsel.Controls"
+             x:Class="Piqsel.Views.UpdateDialog">
+    <Panel Background="{DynamicResource BackdropBrush}">
+        <Border x:Name="Card" Classes="card" Background="{DynamicResource PopupBrush}" Width="460" BoxShadow="{DynamicResource PopupShadow}"
+                HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24" Padding="26,24">
+            <StackPanel>
+                <Grid ColumnDefinitions="Auto,*">
+                    <Panel Width="48" Height="48" VerticalAlignment="Center">
+                        <Border CornerRadius="15" Background="{DynamicResource Surface2Brush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" />
+                        <c:LogoMark Width="24" Height="24" />
+                        <Rectangle Width="10" Height="10" RadiusX="3" RadiusY="3" Fill="{StaticResource IrisBrush}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-2,-2" />
+                    </Panel>
+                    <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="TitleText" Text="Update available" FontSize="20" FontWeight="SemiBold" />
+                        <TextBlock x:Name="VersionText" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0" />
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel x:Name="NotesPanel" Margin="0,20,0,0">
+                    <TextBlock Text="WHAT'S NEW" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextFaintBrush}" Margin="1,0,0,8" />
+                    <StackPanel x:Name="NotesList" />
+                    <Button x:Name="NotesLink" Classes="link" Content="Full release notes" HorizontalAlignment="Left" Margin="0,2,0,0" />
+                </StackPanel>
+
+                <StackPanel x:Name="ProgressPanel" Margin="0,22,0,0" IsVisible="False">
+                    <Panel Height="4">
+                        <Border CornerRadius="2" Background="{DynamicResource Surface3Brush}" />
+                        <Border x:Name="Bar" CornerRadius="2" Background="{StaticResource IrisBrush}" HorizontalAlignment="Left" Width="0" />
+                    </Panel>
+                    <Panel Margin="1,9,1,0">
+                        <TextBlock x:Name="ProgressText" Text="Downloading…" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <TextBlock x:Name="PercentText" FontSize="12.5" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                    </Panel>
+                </StackPanel>
+
+                <TextBlock x:Name="NoteText" FontSize="12" Foreground="{DynamicResource TextFaintBrush}" TextWrapping="Wrap" Margin="1,18,0,0" />
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                    <Button x:Name="LaterButton" Classes="secondary" Content="Later" Height="40" Margin="0,0,8,0" />
+                    <Button x:Name="UpdateButton" Classes="primary" Content="Update now" Height="40" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Panel>
+</UserControl>

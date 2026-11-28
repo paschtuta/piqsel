@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Piqsel.Controls"
+             x:Class="Piqsel.Views.PublishDialog">
+    <Panel Background="{DynamicResource BackdropBrush}">
+        <Border x:Name="Card" Classes="card" Background="{DynamicResource PopupBrush}" Width="760" MaxHeight="560" BoxShadow="{DynamicResource PopupShadow}"
+                HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24" ClipToBounds="True">
+            <Grid ColumnDefinitions="*,340">
+                <Border x:Name="PreviewFrame" CornerRadius="19,0,0,19" ClipToBounds="True">
+                    <Image x:Name="Preview" Stretch="Uniform" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                </Border>
+
+                <Grid Grid.Column="1" Margin="24,22,24,22" RowDefinitions="*,Auto">
+                    <StackPanel x:Name="Form">
+                        <TextBlock Text="Publish to Piqsel" FontSize="20" FontWeight="SemiBold" />
+                        <TextBlock Text="It appears on piqsel.pages.dev and your profile." FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,18" />
+
+                        <TextBlock Classes="section" Text="Title" Margin="1,0,0,6" />
+                        <TextBox x:Name="TitleBox" Classes="form" MaxLength="80" />
+                        <TextBlock Classes="section" Text="Description (optional)" Margin="1,14,0,6" />
+                        <TextBox x:Name="DescriptionBox" Classes="form area" MaxLength="500" Height="92" />
+
+                        <Border CornerRadius="12" Background="{DynamicResource Surface2Brush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" Padding="12,10" Margin="0,16,0,0">
+                            <Grid ColumnDefinitions="Auto,*">
+                                <c:Glyph x:Name="CheckIcon" Kind="Check" Width="16" Height="16" VerticalAlignment="Top" Margin="0,1,10,0" />
+                                <TextBlock x:Name="CheckText" Grid.Column="1" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap" />
+                            </Grid>
+                        </Border>
+                        <TextBlock x:Name="SizeNote" FontSize="12" Foreground="{DynamicResource TextFaintBrush}" Margin="1,10,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <StackPanel x:Name="Success" IsVisible="False" VerticalAlignment="Center">
+                        <Border Width="56" Height="56" CornerRadius="18" Background="{DynamicResource Surface2Brush}" HorizontalAlignment="Left">
+                            <c:Glyph Kind="Check" Width="24" Height="24" StrokeThickness="2.4" />
+                        </Border>
+                        <TextBlock Text="Published!" FontSize="24" FontWeight="SemiBold" Margin="0,16,0,4" />
+                        <TextBlock Text="Your post is live on piqsel.pages.dev." FontSize="13.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <Button x:Name="ViewButton" Classes="primary" Content="View post" Margin="0,22,0,0" HorizontalAlignment="Left" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+                        <Button x:Name="CancelButton" Classes="secondary" Content="Cancel" Height="40" Margin="0,0,8,0" />
+                        <Button x:Name="PublishButton" Classes="primary" Content="Publish" Height="40" IsEnabled="False" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+    </Panel>
+</UserControl>
