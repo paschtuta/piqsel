@@ -27,7 +27,17 @@ A free image upscaler for Windows and Mac. Turn any photo into 1080p, 2K, 4K, 8K
 - **Live file-size estimate:** shown before you upscale, for PNG, JPG or WebP output.
 - **Before/after slider:** compare at real 100% pixels, then drag to look around.
 - **Light and dark mode**, drag and drop, paste from the clipboard, and an "Upscale with Piqsel" right-click option on Windows.
-- **Private:** nothing is uploaded. Your images never leave your computer.
+- **Private:** your images never leave your computer unless you choose to publish one.
+
+### With a free account (Windows; Mac coming soon)
+
+- **Unique username**, Discord-style: first come, first served. 1–4 letter names are rare (Legendary, Epic, Rare, Uncommon).
+- **Profile** with picture, display name and bio.
+- **Gallery** of everything you upscale, plus **history** synced across your PCs.
+- **Photo editor:** 10 filters, 13 adjustments (exposure, contrast, highlights, shadows, temperature, vignette, grain…), crop and rotate.
+- **Publish** to the community at **[piqsel.pages.dev](https://piqsel.pages.dev)**, where people follow, like, comment and report. Every upload passes an on-device NSFW check first.
+
+Prefer not to sign up? **Continue as guest** and upscale as much as you like.
 
 <p align="center">
   <img src="docs/result.png" width="760" alt="Before and after comparison in Piqsel">
@@ -78,7 +88,10 @@ The repo has two apps that share one image engine:
 | `src/Piqsel/Core` | The shared pipeline: decoding, resizing, Real-ESRGAN runner, presets/limits, file-size estimator. |
 | `src/Piqsel` | Windows app (WPF, .NET 8). `Themes/` holds the design system and the dark/light palettes. |
 | `mac/Piqsel.Mac` | Mac app (Avalonia 12). Same design and features; it compiles `src/Piqsel/Core` directly and also runs on Windows for testing. |
-| `tests/Piqsel.Check` | Headless check: load → upscale (Fast + AI) → encode PNG/JPG/WebP → re-read, with estimate accuracy. |
+| `src/Piqsel/Core/Cloud` | Small Supabase client (auth, profiles, history, storage, posts) shared by both apps. |
+| `web/` | The community website (Svelte + Vite), deployed to Cloudflare Pages at piqsel.pages.dev. |
+| `supabase/migrations` | Database schema: profiles and usernames, posts, likes, comments, follows, reports, storage, with row level security on every table. |
+| `tests/Piqsel.Check` | Headless checks: upscale pipeline in every format; `core` mode tests the NSFW model, photo editor and cloud client. |
 | `installer/` | Inno Setup script, wizard art, macOS `Info.plist` and icon. |
 | `tools/` | Build, packaging, art and release scripts. |
 
@@ -95,6 +108,8 @@ dotnet run --project src\Piqsel
 dotnet run --project mac\Piqsel.Mac
 ```
 
+**Website and backend:** apply `supabase/migrations` to a Supabase project (`supabase db push`), copy `web/.env.example` with its URL and publishable key, then run `npm install` and `npm run dev` in `web/`. The apps read the same values from `src/Piqsel/Core/Cloud/CloudConfig.cs`.
+
 **Packaging:**
 
 | Command | Produces | Also needs |
@@ -109,6 +124,6 @@ Mac builds are made on Windows: the app is published as a single file so only co
 
 ## Credits
 
-Piqsel uses [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) by Xintao Wang et al. (via [ncnn](https://github.com/Tencent/ncnn)), [SkiaSharp](https://github.com/mono/SkiaSharp), [Avalonia](https://avaloniaui.net) on Mac, and the [Outfit](https://github.com/Outfitio/Outfit-Fonts) typeface. See [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+Piqsel uses [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) by Xintao Wang et al. (via [ncnn](https://github.com/Tencent/ncnn)), [SkiaSharp](https://github.com/mono/SkiaSharp), [Marqo's NSFW detector](https://huggingface.co/Marqo/nsfw-image-detection-384) with [ONNX Runtime](https://github.com/microsoft/onnxruntime), [Avalonia](https://avaloniaui.net) on Mac, [Supabase](https://supabase.com), [Svelte](https://svelte.dev), and the [Outfit](https://github.com/Outfitio/Outfit-Fonts) typeface. See [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
 Piqsel is released under the [MIT License](LICENSE).
