@@ -4,11 +4,13 @@
 # Usage: powershell -ExecutionPolicy Bypass -File tools\publish-github.ps1 -Version 1.2.0
 param(
     [Parameter(Mandatory)][string]$Version,
-    [string]$Gh = (Join-Path $PSScriptRoot '..\..\.tools\gh\bin\gh.exe'),
+    [string]$Gh,
     [string]$Repo = 'paschtuta/piqsel'
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
+# Windows PowerShell doesn't set $PSScriptRoot yet while evaluating defaults of advanced scripts.
+if (-not $Gh) { $Gh = Join-Path $PSScriptRoot '..\..\.tools\gh\bin\gh.exe' }
 if (-not (Test-Path $Gh)) { $Gh = 'gh' }
 $assets = 'Piqsel_Setup_x64.exe', 'Piqsel_mac_AppleSilicon.zip', 'Piqsel_mac_Intel.zip' | ForEach-Object { Join-Path $root "dist\$_" }
 foreach ($a in $assets) { if (-not (Test-Path $a)) { throw "Missing $a - build it first" } }
