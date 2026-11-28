@@ -63,6 +63,14 @@ Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\image\shell\Piqsel\c
 
 [Run]
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
+; In-app updates run this installer with /SILENT /update=1 and expect Piqsel to reopen afterwards.
+Filename: "{app}\{#AppExe}"; Flags: nowait; Check: IsAppUpdate
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{localappdata}\Temp\Piqsel"
+
+[Code]
+function IsAppUpdate: Boolean;
+begin
+  Result := ExpandConstant('{param:update|0}') = '1';
+end;

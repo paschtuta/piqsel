@@ -54,6 +54,7 @@ public partial class MainWindow : Window
         _startupFile = startupFile;
         InitializeComponent();
         InitAccount();
+        InitUpdates();
 
         BuildPresetChips();
         EngineSeg.SetItems("AI Enhance", "Fast");
@@ -263,6 +264,7 @@ public partial class MainWindow : Window
 
         if (_startupFile != null) _ = LoadFileAsync(_startupFile);
         _ = AfterIntroAsync();
+        _ = StartUpdateChecksAsync();
     }
 
     // ───────────────────────── Getting an image in ─────────────────────────

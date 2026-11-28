@@ -54,11 +54,51 @@ public partial class SettingsView : UserControl
         TermsLink.Click += (_, _) => Open("/terms");
         PrivacyLink.Click += (_, _) => Open("/privacy");
         GitHubLink.Click += (_, _) => Process.Start(new ProcessStartInfo("https://github.com/paschtuta/piqsel") { UseShellExecute = true });
+        UpdateCheckButton.Click += async (_, _) => await CheckUpdatesAsync();
+    }
+
+    UpdateInfo? _update;
+
+    async Task CheckUpdatesAsync()
+    {
+        var main = (MainWindow)Window.GetWindow(this);
+        if (_update != null)
+        {
+            main.OpenUpdate();
+            return;
+        }
+        UpdateCheckButton.IsEnabled = false;
+        UpdateStatus.Text = "Checking…";
+        try
+        {
+            _update = await main.CheckForUpdatesAsync();
+            UpdateStatus.Text = _update == null ? "You're on the latest version." : $"Piqsel {_update.Version.ToString(3)} is available.";
+            if (_update != null)
+            {
+                UpdateCheckButton.Content = "Update now";
+                main.OpenUpdate();
+            }
+        }
+        catch (Exception)
+        {
+            UpdateStatus.Text = "Couldn't check right now. Are you online?";
+        }
+        finally
+        {
+            UpdateCheckButton.IsEnabled = true;
+        }
     }
 
     /// <summary>Fills the page from the current account.</summary>
     public void Refresh()
     {
+        if (Window.GetWindow(this) is MainWindow { AvailableUpdate: { } update })
+        {
+            _update = update;
+            UpdateStatus.Text = $"Piqsel {update.Version.ToString(3)} is available.";
+            UpdateCheckButton.Content = "Update now";
+        }
+
         var cloud = AppServices.Cloud;
         var profile = cloud.Profile;
         GuestCard.Visibility = cloud.SignedIn ? Visibility.Collapsed : Visibility.Visible;

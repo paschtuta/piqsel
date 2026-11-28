@@ -92,7 +92,11 @@
                 <StackPanel>
                     <TextBlock Text="About" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,8" />
                     <TextBlock x:Name="VersionText" FontSize="13.5" Foreground="{DynamicResource TextSecondaryBrush}" />
-                    <WrapPanel Margin="0,12,0,0">
+                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                        <Button x:Name="UpdateCheckButton" Style="{StaticResource SecondaryButton}" Content="Check for updates" Height="36" />
+                        <TextBlock x:Name="UpdateStatus" FontSize="12.5" Foreground="{DynamicResource TextFaintBrush}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                    </StackPanel>
+                    <WrapPanel Margin="0,14,0,0">
                         <Button x:Name="WebsiteLink" Style="{StaticResource LinkButton}" Content="piqsel.pages.dev" Margin="0,0,18,0" />
                         <Button x:Name="GitHubLink" Style="{StaticResource LinkButton}" Content="GitHub" Margin="0,0,18,0" />
                         <Button x:Name="TermsLink" Style="{StaticResource LinkButton}" Content="Terms" Margin="0,0,18,0" />

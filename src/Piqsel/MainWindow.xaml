@@ -38,6 +38,13 @@
             <!-- Title bar -->
             <DockPanel Grid.Row="0">
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button x:Name="UpdatePill" Style="{StaticResource SecondaryButton}" Height="28" Padding="11,0,13,0" Margin="0,0,12,0" VerticalAlignment="Center"
+                            Visibility="Collapsed" AutomationProperties.Name="Update available">
+                        <StackPanel Orientation="Horizontal">
+                            <Rectangle Width="7" Height="7" RadiusX="2" RadiusY="2" Fill="{StaticResource IrisBrush}" VerticalAlignment="Center" Margin="0,1,8,0" />
+                            <TextBlock Text="Update" FontSize="12.5" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
                     <ToggleButton x:Name="ThemeToggle" Style="{StaticResource ThemeSwitch}" VerticalAlignment="Center" Margin="0,0,10,0"
                                   AutomationProperties.Name="Dark mode" />
                     <Button x:Name="MinButton" Style="{StaticResource CaptionButton}" Content="&#xE921;" ToolTip="Minimize" />
@@ -326,6 +333,7 @@
             <!-- Account and publishing overlays -->
             <v:WelcomeView x:Name="WelcomeOverlay" Grid.Row="1" Visibility="Collapsed" />
             <v:PublishDialog x:Name="PublishOverlay" Grid.Row="1" Visibility="Collapsed" />
+            <v:UpdateDialog x:Name="UpdateOverlay" Grid.Row="1" Visibility="Collapsed" />
             <!-- Toast -->
             <Border x:Name="Toast" Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,22"
                     CornerRadius="14" Background="{DynamicResource PopupBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" Padding="14,9,9,9"
