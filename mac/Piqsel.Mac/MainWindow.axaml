@@ -1,0 +1,266 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="using:Piqsel.Controls"
+        x:Class="Piqsel.MainWindow"
+        Title="Piqsel" Width="1180" Height="800" MinWidth="980" MinHeight="660"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BaseBrush}"
+        Foreground="{DynamicResource TextBrush}"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="44"
+        DragDrop.AllowDrop="True">
+
+    <Panel x:Name="Root">
+
+        <!-- Ambient light -->
+        <Panel ClipToBounds="True" IsHitTestVisible="False">
+            <Ellipse x:Name="BlobA" Width="900" Height="900" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-320,-420,0,0" Fill="{DynamicResource GlowA}" />
+            <Ellipse x:Name="BlobB" Width="760" Height="760" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-300,-300,0" Fill="{DynamicResource GlowB}" />
+            <Ellipse x:Name="BlobC" Width="860" Height="860" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,-560" Fill="{DynamicResource GlowC}" />
+        </Panel>
+
+        <Grid x:Name="Shell" RowDefinitions="44,*">
+
+            <!-- Title bar (traffic lights sit on the left on macOS) -->
+            <Panel Grid.Row="0">
+                <StackPanel x:Name="TitleBrand" Orientation="Horizontal" Margin="84,0,0,0" VerticalAlignment="Center" Opacity="0" IsHitTestVisible="False">
+                    <c:LogoMark Width="17" Height="17" />
+                    <TextBlock Text="piqsel" FontSize="15" FontWeight="SemiBold" Margin="9,0,0,1" VerticalAlignment="Center" />
+                </StackPanel>
+                <ToggleButton x:Name="ThemeToggle" Classes="themeSwitch" AutomationProperties.Name="Dark mode" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,14,0" ToolTip.Tip="Switch theme" />
+            </Panel>
+
+            <Panel x:Name="Views" Grid.Row="1" Opacity="0">
+
+                <!-- Drop zone -->
+                <Panel x:Name="DropView">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,44">
+                        <Panel x:Name="DropCard" Width="560" Height="340" Background="Transparent" RenderTransformOrigin="50%,50%">
+                            <Border Classes="card" CornerRadius="24" />
+                            <Rectangle x:Name="DropDash" Margin="10" RadiusX="16" RadiusY="16" StrokeThickness="1.25" Stroke="{DynamicResource LineStrongBrush}" StrokeDashArray="3,4" StrokeLineCap="Round" />
+                            <Border x:Name="DropGlow" Margin="10" CornerRadius="16" BorderBrush="{DynamicResource TextBrush}" BorderThickness="1.5" Background="{DynamicResource Surface2Brush}" Opacity="0" />
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <Border x:Name="DropIcon" Width="60" Height="60" CornerRadius="18" Background="{DynamicResource Surface2Brush}"
+                                        BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" HorizontalAlignment="Center">
+                                    <Panel>
+                                        <c:Glyph Kind="Image" Width="28" Height="28" StrokeThickness="1.7" />
+                                        <Ellipse Width="5" Height="5" Fill="{StaticResource IrisBrush}" Margin="9,0,0,9" />
+                                    </Panel>
+                                </Border>
+                                <TextBlock x:Name="DropTitle" Text="Drop an image" FontSize="23" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,22,0,0" />
+                                <TextBlock x:Name="DropHint" Text="or paste with ⌘V" FontSize="13.5" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                                <Button x:Name="ChooseButton" Classes="primary" AutomationProperties.Name="Choose file" HorizontalAlignment="Center" Margin="0,26,0,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <c:Glyph Kind="Folder" Width="16" Height="16" Margin="0,0,9,0" />
+                                        <TextBlock Text="Choose file" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Panel>
+                        <TextBlock Text="PNG · JPG · WebP · BMP · GIF   —   processed on this Mac, never uploaded" FontSize="12" Foreground="{DynamicResource TextFaintBrush}"
+                                   HorizontalAlignment="Center" Margin="0,20,0,0" />
+                    </StackPanel>
+                </Panel>
+
+                <!-- Editor -->
+                <Grid x:Name="EditorView" Margin="24,4,24,24" ColumnDefinitions="*,16,360" IsVisible="False">
+
+                    <Border Grid.Column="0" Classes="card" Padding="14">
+                        <Grid RowDefinitions="Auto,*">
+                            <DockPanel Margin="4,0,0,12">
+                                <Button x:Name="ChangeButton" DockPanel.Dock="Right" Classes="secondary" AutomationProperties.Name="New image" VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal">
+                                        <c:Glyph Kind="Refresh" Width="14" Height="14" Margin="0,0,8,0" />
+                                        <TextBlock Text="New image" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                                <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <TextBlock x:Name="FileName" FontSize="15.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock x:Name="FileMeta" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,1,0,0" />
+                                </StackPanel>
+                            </DockPanel>
+
+                            <Border x:Name="PreviewFrame" Grid.Row="1" CornerRadius="10" ClipToBounds="True">
+                                <Panel>
+                                    <Image x:Name="PreviewImage" Stretch="Uniform" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                                    <c:CompareView x:Name="Compare" IsVisible="False" />
+                                </Panel>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="2" Classes="card" Padding="20">
+                        <Grid RowDefinitions="*,Auto">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,-12,0" Padding="0,0,12,0">
+                                <StackPanel x:Name="SettingsPanel">
+                                    <TextBlock Classes="section" Text="Size" />
+                                    <Grid x:Name="PresetGrid" Margin="-3,-3,-3,0" ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto,Auto" />
+
+                                    <StackPanel x:Name="CustomBox" IsVisible="False" Margin="0,8,0,0">
+                                        <Grid ColumnDefinitions="*,Auto,*,Auto">
+                                            <TextBox x:Name="WidthBox" Grid.Column="0" Classes="field" MaxLength="5" ToolTip.Tip="Width in pixels" />
+                                            <ToggleButton x:Name="LockToggle" Grid.Column="1" Classes="lock" IsChecked="True" Margin="8,0" ToolTip.Tip="Keep aspect ratio">
+                                                <c:Glyph Kind="Link" Width="15" Height="15" />
+                                            </ToggleButton>
+                                            <TextBox x:Name="HeightBox" Grid.Column="2" Classes="field" MaxLength="5" ToolTip.Tip="Height in pixels" />
+                                            <TextBlock Grid.Column="3" Text="px" FontSize="13" Foreground="{DynamicResource TextFaintBrush}" VerticalAlignment="Center" Margin="10,0,2,0" />
+                                        </Grid>
+                                        <TextBlock x:Name="CustomNote" FontSize="12" Foreground="{DynamicResource TextFaintBrush}" Margin="1,8,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+
+                                    <TextBlock Classes="section" Text="Engine" Margin="1,20,0,10" />
+                                    <c:Segmented x:Name="EngineSeg" />
+                                    <c:Segmented x:Name="ModelSeg" Margin="0,8,0,0" Height="34" />
+                                    <TextBlock x:Name="EngineNote" FontSize="12" Foreground="{DynamicResource TextFaintBrush}" TextWrapping="Wrap" Margin="1,9,0,0" />
+
+                                    <TextBlock Classes="section" Text="Format" Margin="1,20,0,10" />
+                                    <c:Segmented x:Name="FormatSeg" />
+                                    <Grid x:Name="QualityRow" Margin="1,10,0,0" ColumnDefinitions="Auto,*,Auto">
+                                        <TextBlock Text="Quality" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,14,0" />
+                                        <Slider x:Name="QualitySlider" Grid.Column="1" Classes="flat" Minimum="50" Maximum="100" Value="92" SmallChange="1" LargeChange="5" IsSnapToTickEnabled="True" TickFrequency="1" />
+                                        <TextBlock x:Name="QualityValue" Grid.Column="2" Text="92" FontSize="13" FontWeight="SemiBold" Width="30" TextAlignment="Right" VerticalAlignment="Center" />
+                                    </Grid>
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <StackPanel Grid.Row="1">
+                                <Rectangle Height="1" Fill="{DynamicResource LineBrush}" Margin="0,16,0,16" />
+
+                                <StackPanel x:Name="ReadyPanel">
+                                    <Panel>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock x:Name="SrcDims" FontSize="13" Foreground="{DynamicResource TextFaintBrush}" />
+                                            <c:Glyph Kind="Arrow" Width="12" Height="12" Foreground="{DynamicResource TextFaintBrush}" Margin="8,1,8,0" />
+                                            <TextBlock x:Name="DstDims" FontSize="13" FontWeight="Medium" />
+                                        </StackPanel>
+                                        <Border HorizontalAlignment="Right" CornerRadius="7" Background="{DynamicResource Surface2Brush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" Padding="8,2,8,3">
+                                            <TextBlock x:Name="ScaleBadge" Text="×2" FontSize="12" FontWeight="SemiBold" />
+                                        </Border>
+                                    </Panel>
+                                    <Panel Margin="0,10,0,0">
+                                        <TextBlock x:Name="SizeValue" Text="—" FontSize="30" FontWeight="SemiBold" VerticalAlignment="Bottom" />
+                                        <TextBlock x:Name="SizeCaption" Text="estimated" FontSize="12" Foreground="{DynamicResource TextFaintBrush}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,6" />
+                                    </Panel>
+                                    <Button x:Name="UpscaleButton" Classes="primary" AutomationProperties.Name="Upscale" Margin="0,14,0,0" Height="48" HorizontalAlignment="Stretch">
+                                        <StackPanel Orientation="Horizontal">
+                                            <c:Glyph Kind="Expand" Width="15" Height="15" Margin="0,0,10,0" />
+                                            <TextBlock Text="Upscale" FontSize="15" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+
+                                <StackPanel x:Name="DonePanel" IsVisible="False">
+                                    <Grid ColumnDefinitions="Auto,*">
+                                        <Panel x:Name="DoneBadge" Width="40" Height="40" VerticalAlignment="Center">
+                                            <Border CornerRadius="12" Background="{DynamicResource Surface2Brush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" />
+                                            <c:Glyph Kind="Check" Width="18" Height="18" StrokeThickness="2.4" />
+                                            <Rectangle Width="9" Height="9" RadiusX="2.5" RadiusY="2.5" Fill="{StaticResource IrisBrush}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-2,-2" />
+                                        </Panel>
+                                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock x:Name="DoneTitle" Text="Upscaled" FontSize="16" FontWeight="SemiBold" />
+                                            <TextBlock x:Name="DoneMeta" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,1,0,0" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Grid>
+                                    <Button x:Name="SaveButton" Classes="primary" AutomationProperties.Name="Save image" Margin="0,16,0,0" Height="48" HorizontalAlignment="Stretch">
+                                        <StackPanel Orientation="Horizontal">
+                                            <c:Glyph Kind="Download" Width="15" Height="15" Margin="0,0,10,0" />
+                                            <TextBlock Text="Save image" FontSize="15" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="AdjustButton" Classes="secondary" Margin="0,8,0,0" Height="40" HorizontalAlignment="Stretch" Content="Adjust settings" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Panel>
+
+            <!-- Intro -->
+            <Panel x:Name="Intro" Grid.Row="1" Background="Transparent" Cursor="Hand">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,60">
+                    <c:LogoMark x:Name="IntroMark" Width="92" Height="92" HorizontalAlignment="Center" />
+                    <StackPanel x:Name="IntroWord" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,26,0,0" />
+                    <TextBlock x:Name="IntroTag" Text="every pixel, sharper" FontSize="15" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" Margin="0,4,0,0" Opacity="0" />
+                </StackPanel>
+            </Panel>
+
+            <!-- Toast -->
+            <Border x:Name="Toast" Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,22"
+                    CornerRadius="14" Background="{DynamicResource PopupBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" Padding="14,9,9,9"
+                    BoxShadow="{DynamicResource PopupShadow}" IsVisible="False" Opacity="0">
+                <StackPanel Orientation="Horizontal">
+                    <c:Glyph x:Name="ToastIcon" Kind="Check" Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <TextBlock x:Name="ToastText" FontSize="13.5" MaxWidth="560" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <Button x:Name="ToastAction" Classes="secondary" Height="30" Margin="8,0,0,0" IsVisible="False" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Render screen -->
+        <Panel x:Name="RenderOverlay" IsVisible="False" Opacity="0">
+            <Image x:Name="RenderBackdrop" Stretch="Fill">
+                <Image.Effect><BlurEffect Radius="28" /></Image.Effect>
+            </Image>
+            <Rectangle Fill="{DynamicResource BackdropBrush}" />
+            <Canvas x:Name="RenderParticles" IsHitTestVisible="False" />
+
+            <Panel x:Name="RenderWindow" Width="580" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,30,0,0" RenderTransformOrigin="50%,50%">
+                <Border x:Name="RenderGlow" CornerRadius="30" Margin="-3" BorderThickness="7" Opacity="0.5" IsHitTestVisible="False">
+                    <Border.Effect><BlurEffect Radius="34" /></Border.Effect>
+                </Border>
+                <Border x:Name="RenderFrame" CornerRadius="26" BorderThickness="1.5" Background="{DynamicResource PopupBrush}" Padding="22,18,22,20">
+                    <StackPanel>
+                        <Panel>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <c:LogoMark Width="16" Height="16" />
+                                <TextBlock Text="Upscaling" FontSize="14.5" FontWeight="SemiBold" Margin="9,0,0,1" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBlock x:Name="RenderEngine" Text="AI ENHANCE" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextFaintBrush}"
+                                       HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Panel>
+
+                        <Border x:Name="RenderStage" Height="330" Margin="0,16,0,0" CornerRadius="14" ClipToBounds="True">
+                            <Panel>
+                                <Panel x:Name="RenderPicture" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Image x:Name="RenderBase" Stretch="Fill" RenderOptions.BitmapInterpolationMode="None" />
+                                    <Image x:Name="RenderNext" Stretch="Fill" RenderOptions.BitmapInterpolationMode="None" />
+                                    <Rectangle x:Name="RenderGrid" IsHitTestVisible="False" Opacity="0" />
+                                    <Rectangle x:Name="RenderBeam" Height="2" VerticalAlignment="Top" Opacity="0" IsHitTestVisible="False" Fill="{StaticResource IrisBrush}">
+                                        <Rectangle.Effect><DropShadowEffect BlurRadius="16" OffsetX="0" OffsetY="0" Color="White" Opacity="0.9" /></Rectangle.Effect>
+                                    </Rectangle>
+                                </Panel>
+                                <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="10" CornerRadius="7" Background="#990C0D10" Padding="8,3,8,4">
+                                    <TextBlock x:Name="RenderPass" Text="PASS 1 / 6" FontSize="11" FontWeight="SemiBold" Foreground="White" />
+                                </Border>
+                            </Panel>
+                        </Border>
+
+                        <Panel Margin="2,18,2,0">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
+                                <TextBlock x:Name="RenderPercent" Text="0" FontSize="46" FontWeight="SemiBold" />
+                                <TextBlock Text="%" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextFaintBrush}" Margin="3,0,0,9" VerticalAlignment="Bottom" />
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,8">
+                                <TextBlock x:Name="RenderStageText" Text="Preparing…" FontSize="13.5" FontWeight="Medium" HorizontalAlignment="Right" />
+                                <TextBlock x:Name="RenderTime" Text="0.0s" FontSize="12" Foreground="{DynamicResource TextFaintBrush}" HorizontalAlignment="Right" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </Panel>
+
+                        <Panel Height="4" Margin="0,10,0,0">
+                            <Border CornerRadius="2" Background="{DynamicResource Surface3Brush}" />
+                            <Border x:Name="RenderBar" CornerRadius="2" Background="{StaticResource IrisBrush}" HorizontalAlignment="Left" Width="0" />
+                        </Panel>
+
+                        <Panel Margin="0,16,0,0">
+                            <TextBlock x:Name="RenderDims" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                            <Button x:Name="CancelButton" Classes="secondary" Content="Cancel" HorizontalAlignment="Right" MinWidth="92" Height="34" />
+                        </Panel>
+                    </StackPanel>
+                </Border>
+            </Panel>
+        </Panel>
+
+        <!-- Snapshot of the old theme, faded out when switching -->
+        <Image x:Name="ThemeFade" IsHitTestVisible="False" IsVisible="False" Stretch="Fill" />
+    </Panel>
+</Window>

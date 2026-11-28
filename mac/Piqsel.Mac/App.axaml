@@ -1,0 +1,292 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Piqsel.Controls"
+             x:Class="Piqsel.App"
+             Name="Piqsel"
+             RequestedThemeVariant="Dark">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <FontFamily x:Key="Outfit">avares://Piqsel/Assets/Fonts#Outfit</FontFamily>
+
+            <LinearGradientBrush x:Key="IrisBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Color="#B8AEFF" Offset="0" />
+                <GradientStop Color="#FFC2B0" Offset="0.55" />
+                <GradientStop Color="#A9E8D6" Offset="1" />
+            </LinearGradientBrush>
+
+            <!-- Same palettes as the Windows app (Themes/Dark.xaml, Themes/Light.xaml there). -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="BaseBrush" Color="#0C0D10" />
+                    <SolidColorBrush x:Key="SurfaceBrush" Color="#D914161A" />
+                    <SolidColorBrush x:Key="Surface2Brush" Color="#1C1E24" />
+                    <SolidColorBrush x:Key="Surface3Brush" Color="#262931" />
+                    <SolidColorBrush x:Key="PopupBrush" Color="#1E2026" />
+                    <SolidColorBrush x:Key="LineBrush" Color="#14FFFFFF" />
+                    <SolidColorBrush x:Key="LineStrongBrush" Color="#29FFFFFF" />
+                    <SolidColorBrush x:Key="TextBrush" Color="#F3F4F6" />
+                    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#A0A5B0" />
+                    <SolidColorBrush x:Key="TextFaintBrush" Color="#6C717D" />
+                    <SolidColorBrush x:Key="PrimaryBrush" Color="#F3F4F6" />
+                    <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="OnPrimaryBrush" Color="#0C0D10" />
+                    <SolidColorBrush x:Key="ThumbBrush" Color="#2E3139" />
+                    <SolidColorBrush x:Key="ErrorBrush" Color="#FF7A7A" />
+                    <SolidColorBrush x:Key="BackdropBrush" Color="#A60C0D10" />
+                    <BoxShadows x:Key="ThumbShadow">0 2 10 0 #73000000</BoxShadows>
+                    <BoxShadows x:Key="PopupShadow">0 8 28 0 #80000000</BoxShadows>
+                    <RadialGradientBrush x:Key="GlowA">
+                        <GradientStop Color="#2E7B6CFF" Offset="0" />
+                        <GradientStop Color="#007B6CFF" Offset="1" />
+                    </RadialGradientBrush>
+                    <RadialGradientBrush x:Key="GlowB">
+                        <GradientStop Color="#1CFF8A6B" Offset="0" />
+                        <GradientStop Color="#00FF8A6B" Offset="1" />
+                    </RadialGradientBrush>
+                    <RadialGradientBrush x:Key="GlowC">
+                        <GradientStop Color="#1C4FD1B0" Offset="0" />
+                        <GradientStop Color="#004FD1B0" Offset="1" />
+                    </RadialGradientBrush>
+                    <Color x:Key="CheckerA">#16181C</Color>
+                    <Color x:Key="CheckerB">#1C1E23</Color>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="BaseBrush" Color="#F4F5F7" />
+                    <SolidColorBrush x:Key="SurfaceBrush" Color="#E6FFFFFF" />
+                    <SolidColorBrush x:Key="Surface2Brush" Color="#F0F1F4" />
+                    <SolidColorBrush x:Key="Surface3Brush" Color="#E6E8EC" />
+                    <SolidColorBrush x:Key="PopupBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="LineBrush" Color="#170F1115" />
+                    <SolidColorBrush x:Key="LineStrongBrush" Color="#2E0F1115" />
+                    <SolidColorBrush x:Key="TextBrush" Color="#111216" />
+                    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#5B606C" />
+                    <SolidColorBrush x:Key="TextFaintBrush" Color="#9297A2" />
+                    <SolidColorBrush x:Key="PrimaryBrush" Color="#111216" />
+                    <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#2B2D34" />
+                    <SolidColorBrush x:Key="OnPrimaryBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="ThumbBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="ErrorBrush" Color="#D04F4F" />
+                    <SolidColorBrush x:Key="BackdropBrush" Color="#8CF4F5F7" />
+                    <BoxShadows x:Key="ThumbShadow">0 1 8 0 #1F1A1C28</BoxShadows>
+                    <BoxShadows x:Key="PopupShadow">0 8 26 0 #241A1C28</BoxShadows>
+                    <RadialGradientBrush x:Key="GlowA">
+                        <GradientStop Color="#80C6BEFF" Offset="0" />
+                        <GradientStop Color="#00C6BEFF" Offset="1" />
+                    </RadialGradientBrush>
+                    <RadialGradientBrush x:Key="GlowB">
+                        <GradientStop Color="#66FFCDBE" Offset="0" />
+                        <GradientStop Color="#00FFCDBE" Offset="1" />
+                    </RadialGradientBrush>
+                    <RadialGradientBrush x:Key="GlowC">
+                        <GradientStop Color="#5CB4E9DA" Offset="0" />
+                        <GradientStop Color="#00B4E9DA" Offset="1" />
+                    </RadialGradientBrush>
+                    <Color x:Key="CheckerA">#FAFBFC</Color>
+                    <Color x:Key="CheckerB">#EEF0F3</Color>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+
+        <Style Selector="Window">
+            <Setter Property="FontFamily" Value="{StaticResource Outfit}" />
+        </Style>
+        <Style Selector="TextBlock.section">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+            <Setter Property="Margin" Value="1,0,0,10" />
+        </Style>
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="20" />
+        </Style>
+
+        <!-- Primary: solid, high contrast -->
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+            <Setter Property="FontSize" Value="14.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Height" Value="44" />
+            <Setter Property="Padding" Value="22,0" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="RenderTransform" Value="scale(1)" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.12" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource PrimaryHoverBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+        </Style>
+        <Style Selector="Button.primary:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.975)" />
+        </Style>
+        <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource PrimaryHoverBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+        </Style>
+        <Style Selector="Button.primary:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+            <Setter Property="Opacity" Value="0.35" />
+        </Style>
+
+        <!-- Secondary: quiet filled -->
+        <Style Selector="Button.secondary">
+            <Setter Property="Background" Value="{DynamicResource Surface2Brush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontSize" Value="13.5" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.secondary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource Surface3Brush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineStrongBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        </Style>
+        <Style Selector="Button.secondary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource Surface3Brush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        </Style>
+        <Style Selector="Button.secondary:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource Surface2Brush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Opacity" Value="0.35" />
+        </Style>
+
+        <!-- Size preset chip -->
+        <Style Selector="RadioButton.chip">
+            <Setter Property="Margin" Value="3" />
+            <Setter Property="Height" Value="54" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Panel>
+                        <Border Name="Base" CornerRadius="12" Background="{DynamicResource Surface2Brush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" />
+                        <Border Name="Selected" CornerRadius="12" Background="{DynamicResource Surface3Brush}" BorderBrush="{DynamicResource TextBrush}" BorderThickness="1.5" Opacity="0">
+                            <Border.Transitions>
+                                <Transitions><DoubleTransition Property="Opacity" Duration="0:0:0.15" /></Transitions>
+                            </Border.Transitions>
+                        </Border>
+                        <ContentPresenter Margin="12,0" VerticalAlignment="Center" Content="{TemplateBinding Content}" />
+                    </Panel>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="RadioButton.chip:pointerover /template/ Border#Base">
+            <Setter Property="Background" Value="{DynamicResource Surface3Brush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineStrongBrush}" />
+        </Style>
+        <Style Selector="RadioButton.chip:checked /template/ Border#Selected">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+        <Style Selector="RadioButton.chip:disabled">
+            <Setter Property="Opacity" Value="0.32" />
+        </Style>
+
+        <!-- Text field -->
+        <Style Selector="TextBox.field">
+            <Setter Property="FontSize" Value="14.5" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Height" Value="38" />
+            <Setter Property="MinHeight" Value="38" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Background" Value="{DynamicResource Surface2Brush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="TextAlignment" Value="Center" />
+        </Style>
+
+        <!-- Aspect lock -->
+        <Style Selector="ToggleButton.lock">
+            <Setter Property="Width" Value="34" />
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFaintBrush}" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="ToggleButton.lock:checked /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource Surface3Brush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+        </Style>
+        <Style Selector="ToggleButton.lock:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="BorderBrush" Value="{DynamicResource LineStrongBrush}" />
+            <Setter Property="Background" Value="{DynamicResource Surface3Brush}" />
+        </Style>
+
+        <!-- Light / dark switch -->
+        <Style Selector="ToggleButton.themeSwitch">
+            <Setter Property="Width" Value="52" />
+            <Setter Property="Height" Value="28" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Panel>
+                        <Border Name="Track" CornerRadius="14" Background="{DynamicResource Surface2Brush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" />
+                        <c:Glyph Kind="Sun" Width="11" Height="11" Foreground="{DynamicResource TextFaintBrush}" HorizontalAlignment="Left" Margin="8,0,0,0" />
+                        <c:Glyph Kind="Moon" Width="11" Height="11" Foreground="{DynamicResource TextFaintBrush}" HorizontalAlignment="Right" Margin="0,0,8,0" />
+                        <Panel Name="Knob" Width="22" Height="22" HorizontalAlignment="Left" Margin="3,0,0,0">
+                            <Panel.Transitions>
+                                <Transitions><TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.28" Easing="BackEaseOut" /></Transitions>
+                            </Panel.Transitions>
+                            <Border CornerRadius="11" Background="{DynamicResource ThumbBrush}" BoxShadow="{DynamicResource ThumbShadow}" />
+                            <c:Glyph Name="KnobSun" Kind="Sun" Width="11" Height="11" Foreground="{DynamicResource TextBrush}" />
+                            <c:Glyph Name="KnobMoon" Kind="Moon" Width="11" Height="11" Foreground="{DynamicResource TextBrush}" IsVisible="False" />
+                        </Panel>
+                    </Panel>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="ToggleButton.themeSwitch /template/ Panel#Knob">
+            <Setter Property="RenderTransform" Value="translateX(0px)" />
+        </Style>
+        <Style Selector="ToggleButton.themeSwitch:checked /template/ Panel#Knob">
+            <Setter Property="RenderTransform" Value="translateX(24px)" />
+        </Style>
+        <Style Selector="ToggleButton.themeSwitch:checked /template/ c|Glyph#KnobSun">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="ToggleButton.themeSwitch:checked /template/ c|Glyph#KnobMoon">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="ToggleButton.themeSwitch:pointerover /template/ Border#Track">
+            <Setter Property="BorderBrush" Value="{DynamicResource LineStrongBrush}" />
+        </Style>
+
+        <!-- Quality slider -->
+        <Style Selector="Slider.flat">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Background" Value="{DynamicResource Surface3Brush}" />
+        </Style>
+    </Application.Styles>
+</Application>

@@ -1,0 +1,18 @@
+# Build output
+bin/
+obj/
+publish/
+publish-mac/
+dist/
+
+# Real-ESRGAN engine: downloaded by tools/get-engine.ps1, not stored in git
+src/Piqsel/engine/
+engine-mac/
+
+# IDE / OS clutter
+.vs/
+.vscode/
+*.user
+*.suo
+.DS_Store
+Thumbs.db

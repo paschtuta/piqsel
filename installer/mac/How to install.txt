@@ -1,0 +1,28 @@
+Piqsel for Mac
+==============
+
+1. Drag Piqsel.app into your Applications folder.
+
+2. The first time, open it like this (Piqsel isn't from the App Store, so macOS asks once):
+
+   macOS 15 Sequoia and newer
+     - Double-click Piqsel. macOS says it can't verify it. Click Done.
+     - Open System Settings > Privacy & Security, scroll down, and click "Open Anyway" next to Piqsel.
+     - Confirm with your password or Touch ID.
+
+   macOS 12 - 14
+     - Right-click (or Control-click) Piqsel in Applications and choose Open.
+     - Click Open in the dialog.
+
+   After that, Piqsel opens normally like any other app.
+
+   If macOS says the app "is damaged", the download was quarantined. Open Terminal and run:
+     xattr -cr /Applications/Piqsel.app
+
+Which download?
+  - Piqsel_mac_AppleSilicon.zip  for Macs with M1, M2, M3, M4 ... chips
+  - Piqsel_mac_Intel.zip         for older Intel Macs
+  (Apple menu > About This Mac shows which one you have.)
+
+AI Enhance runs on your Mac's graphics chip through Metal. If it can't start, Piqsel
+falls back to Fast mode automatically and tells you.

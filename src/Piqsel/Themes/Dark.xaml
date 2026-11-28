@@ -1,0 +1,49 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="BaseBrush" Color="#0C0D10" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#D914161A" />
+    <SolidColorBrush x:Key="Surface2Brush" Color="#1C1E24" />
+    <SolidColorBrush x:Key="Surface3Brush" Color="#262931" />
+    <SolidColorBrush x:Key="PopupBrush" Color="#1E2026" />
+    <SolidColorBrush x:Key="LineBrush" Color="#14FFFFFF" />
+    <SolidColorBrush x:Key="LineStrongBrush" Color="#29FFFFFF" />
+
+    <SolidColorBrush x:Key="TextBrush" Color="#F3F4F6" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#A0A5B0" />
+    <SolidColorBrush x:Key="TextFaintBrush" Color="#6C717D" />
+
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#F3F4F6" />
+    <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="OnPrimaryBrush" Color="#0C0D10" />
+    <SolidColorBrush x:Key="ThumbBrush" Color="#2E3139" />
+    <SolidColorBrush x:Key="ErrorBrush" Color="#FF7A7A" />
+    <SolidColorBrush x:Key="BackdropBrush" Color="#A60C0D10" />
+    <SolidColorBrush x:Key="VeilBrush" Color="#B30C0D10" />
+
+    <DropShadowEffect x:Key="ThumbShadow" BlurRadius="10" ShadowDepth="2" Direction="270" Opacity="0.45" Color="#000000" RenderingBias="Performance" />
+    <DropShadowEffect x:Key="PopupShadow" BlurRadius="28" ShadowDepth="8" Direction="270" Opacity="0.5" Color="#000000" RenderingBias="Performance" />
+
+    <RadialGradientBrush x:Key="GlowA">
+        <GradientStop Color="#2E7B6CFF" Offset="0" />
+        <GradientStop Color="#007B6CFF" Offset="1" />
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="GlowB">
+        <GradientStop Color="#1CFF8A6B" Offset="0" />
+        <GradientStop Color="#00FF8A6B" Offset="1" />
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="GlowC">
+        <GradientStop Color="#1C4FD1B0" Offset="0" />
+        <GradientStop Color="#004FD1B0" Offset="1" />
+    </RadialGradientBrush>
+
+    <DrawingBrush x:Key="Checker" TileMode="Tile" Viewport="0,0,16,16" ViewportUnits="Absolute">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#16181C" Geometry="M0,0 H2 V2 H0Z" />
+                <GeometryDrawing Brush="#1C1E23" Geometry="M0,0 H1 V1 H0Z M1,1 H2 V2 H1Z" />
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+
+</ResourceDictionary>

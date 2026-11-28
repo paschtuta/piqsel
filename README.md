@@ -69,6 +69,44 @@ xattr -cr /Applications/Piqsel.app
 - **Mac:** macOS 12 Monterey or newer.
 - **AI Enhance** needs a graphics card or chip with Vulkan (Windows) or Metal (Mac) support, which almost every computer from the last ten years has. If it can't start, Piqsel switches to Fast mode automatically.
 
+## Building from source
+
+The repo has two apps that share one image engine:
+
+| Path | What |
+|---|---|
+| `src/Piqsel/Core` | The shared pipeline: decoding, resizing, Real-ESRGAN runner, presets/limits, file-size estimator. |
+| `src/Piqsel` | Windows app (WPF, .NET 8). `Themes/` holds the design system and the dark/light palettes. |
+| `mac/Piqsel.Mac` | Mac app (Avalonia 12). Same design and features; it compiles `src/Piqsel/Core` directly and also runs on Windows for testing. |
+| `tests/Piqsel.Check` | Headless check: load → upscale (Fast + AI) → encode PNG/JPG/WebP → re-read, with estimate accuracy. |
+| `installer/` | Inno Setup script, wizard art, macOS `Info.plist` and icon. |
+| `tools/` | Build, packaging, art and release scripts. |
+
+**You need:** Windows, the [.NET 10 SDK](https://dotnet.microsoft.com/download) (the Windows app targets .NET 8; `src/global.json` uses a .NET 8 SDK when one is installed), and a GPU with Vulkan for AI mode.
+
+```powershell
+# 1. Fetch the Real-ESRGAN engine and models (not stored in git; checksums are verified)
+powershell -ExecutionPolicy Bypass -File tools\get-engine.ps1
+
+# 2. Run the Windows app
+dotnet run --project src\Piqsel
+
+# 3. Or run the Mac app's UI on Windows
+dotnet run --project mac\Piqsel.Mac
+```
+
+**Packaging:**
+
+| Command | Produces | Also needs |
+|---|---|---|
+| `tools\build.ps1` | `dist\Piqsel_Setup_x64.exe` | [Inno Setup 6.3+](https://jrsoftware.org/isinfo.php) (`ISCC.exe`) |
+| `tools\build-mac.ps1` | `dist\Piqsel_mac_AppleSilicon.zip`, `dist\Piqsel_mac_Intel.zip` | [rcodesign](https://github.com/indygreg/apple-platform-rs/releases) for ad-hoc signing, Python 3 |
+| `tools\make-art.ps1` | App icon, macOS `.icns`, installer artwork | — |
+
+Mac builds are made on Windows: the app is published as a single file so only code sits in `Contents/MacOS` (models go in `Contents/Resources`), ad-hoc signed, and zipped with Unix permissions intact. They are not notarized.
+
+**Limits worth knowing:** there is no fixed size cap. Outputs are limited only by Skia (32,767 px per side, ~536 MP per image), WebP (16,383 px per side), and on smaller machines a RAM budget of RAM ÷ 32 bytes.
+
 ## Credits
 
 Piqsel uses [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) by Xintao Wang et al. (via [ncnn](https://github.com/Tencent/ncnn)), [SkiaSharp](https://github.com/mono/SkiaSharp), [Avalonia](https://avaloniaui.net) on Mac, and the [Outfit](https://github.com/Outfitio/Outfit-Fonts) typeface. See [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
